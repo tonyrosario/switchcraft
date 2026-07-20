@@ -1,0 +1,40 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Tony Rosario
+
+SCOPE
+  This license covers the written content of switchcraft: everything under
+  `docs/`, plus `catalog.md`, `AGENTS.md`, `config/`, `templates/`,
+  `students/TEMPLATE/`, and `README.md`. The software components (`bin/`,
+  `.claude/`, `CLAUDE.md`) are licensed separately under the MIT License; see
+  LICENSE. Per-student data under `students/<name>/` is not licensed for
+  redistribution.
+
+YOU ARE FREE TO
+  - Share — copy and redistribute the material in any medium or format.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+  The licensor cannot revoke these freedoms as long as you follow the license
+  terms.
+
+UNDER THE FOLLOWING TERMS
+  - Attribution — You must give appropriate credit, provide a link to this
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+  - No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the license permits.
+
+SUGGESTED ATTRIBUTION
+  "switchcraft" by Tony Rosario, licensed under CC BY 4.0. Source:
+  https://github.com/tonyrosario/switchcraft
+
+FULL LEGAL TEXT
+  This is a human-readable summary of (and not a substitute for) the license.
+  The complete, legally binding terms of CC BY 4.0 govern this content and are
+  available at:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+  To embed the verbatim legal code instead of this pointer, replace the text
+  below this line with the contents of that page.

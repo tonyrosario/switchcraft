@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Usage: ./bin/start <student>   (e.g. ./bin/start student-a)
+# Launches the daily focus session for a student.
+set -euo pipefail
+STUDENT="${1:-}"
+if [[ -z "$STUDENT" ]]; then
+  echo "Usage: ./bin/start <student>   (dir under students/)"; exit 1
+fi
+cd "$(dirname "$0")/.."
+exec claude "Start today's focus session for student '$STUDENT'."
