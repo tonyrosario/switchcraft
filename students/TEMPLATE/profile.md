@@ -33,7 +33,7 @@ Keep or cut, based on what the coach observes:
 
 Inputs for `/recommend-stack` — see `docs/04-recommendation-stack.md`.
 
-- Budget ceiling: <free-only / low / open>
+- Budget ceiling: <free-only (free + one-time purchases, no subscriptions) / low (+ occasional cheap $ subs) / open>
 - Platforms: <e.g. Mac + iPhone>
 - Social tolerance for body-doubling: <low / ok with camera-on / prefers silent-presence>
 

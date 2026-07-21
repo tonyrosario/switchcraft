@@ -24,7 +24,14 @@ Lean hard on Companion + Parking lot + Switch trigger; pre-name the next block's
 Add Accountability (Focusmate free → Flow Club) + the first-physical-action ritual.
 
 **Blowing past the timer / hyperfocus**
-Escalate the Switch trigger slot — visible Time Timer → forced-break app → hard blocker with locked mode.
+This student is flagged precisely because plain alarms *don't* stop them, so
+recommend the **forced-break Switch trigger immediately** (Time Out / Stretchly)
+— it's the right fit and still free (T1), a within-tier steer, not a tier jump.
+But present it as **opt-in on day one**: the student actively chooses to enable
+the forced break; if they decline, plain **recurring phone alarms** stand as the
+pick and the forced break is the first escalation. Prefer a **visible** Timer
+(Time Timer) too. Further escalation path if the forced break proves not enough:
+→ hard blocker with locked mode (Cold Turkey).
 
 **Distraction / rabbit-holing**
 Add Blocker (SelfControl free → Freedom) + optionally Ambient masking.
@@ -45,13 +52,54 @@ Add Ambient (Noisli → Brain.fm → Endel) + fidget/standing/window light.
 
 After picking by failure mode, prune with the student's Constraints (from `profile.md`):
 
-- **Budget ceiling:** if free-only, cap every slot at Free/T1 picks — Time Timer (or a phone timer, free), recurring phone alarms (free), Apple Reminders (free), switchcraft (free with a Claude subscription), pet/person/Focusmate free tier (free), macOS Screen Time or SelfControl (free), Goblin Tools + a free calendar (free), Noisli free tier / lo-fi / window light (free).
+- **Budget ceiling** — three levels, defined explicitly so "free-only" isn't misread as "$0 only":
+  - **free-only** = free tools **and one-time purchases** (e.g. a Time Timer, ~$30 once); it excludes only *recurring subscriptions*. A one-time buy is in-budget here.
+  - **low** = free/one-time plus the occasional cheap ($) subscription.
+  - **open** = any tier if it's the right tool (still prefer the lowest tier that works).
+
+  Under **free-only**, each slot's pick is its free-or-one-time option — Time Timer (or a phone timer), recurring phone alarms, Apple Reminders (Apple devices) or a notebook, switchcraft, pet/person/Focusmate free tier, macOS Screen Time or SelfControl, Goblin Tools + a free calendar, Noisli free tier / lo-fi / window light. Do **not** drop the Time Timer just because it costs a one-time fee — it is in-budget under free-only.
 - **Platform:** all picks in this catalog work on Mac + iPhone. Flag Apple-only ones (Be Focused, Session, Time Out) and Mac-only ones (SelfControl, Cold Turkey desktop) if the student's platform mix doesn't cover both.
 - **Social tolerance:** if low, prefer silent Discord rooms / a pet / a known person over camera-on Focusmate or hosted Flow Club.
 
 ## Escalation rule
 
-Fill every needed slot at T1 first. Escalate a slot to T2/T3 only after its current pick is tried and logged ❌ or "not enough." This is what `/try-next` sequences — so `/recommend-stack` builds the loadout, `/try-next` upgrades within it.
+Fill every needed slot at T1 first. Escalate a slot to a **higher-cost tier**
+(T2/T3) only after its current pick is tried and logged ❌ or "not enough." This
+is what `/try-next` sequences — so `/recommend-stack` builds the loadout,
+`/try-next` upgrades within it.
+
+**Failure-mode steer vs. tier escalation (they don't conflict).** A failure mode
+may steer the pick to the *best-fit tool within the lowest affordable tier* — e.g.
+blowing-past-timer picking the forced-break Time Out (T1/free) over plain alarms
+(also T1). That is **not** a tier escalation and is allowed on day one; the
+escalation rule above only gates jumps to a *higher-cost* tier. When such a
+within-tier steer lands on a more intrusive tool (a forced break, a lockout),
+offer it **opt-in** rather than imposing it.
+
+## When a needed slot can't be filled (budget / platform)
+
+Sometimes an activated optional slot — usually **Blocker** — has no tool that
+fits both the budget and the platform. Handle it in this order. Never silently
+breach a constraint; never silently drop a real need.
+
+1. **Never recommend a platform-incompatible tool.** A tool that can't run is
+   useless (e.g. SelfControl on Windows) — skip it.
+2. **Downshift to an on-platform, in-budget tool when possible.** If nothing in
+   the slot's own category fits, substitute a weaker but on-platform, in-budget
+   tool that partially covers the need — e.g. when no site-blocker runs on the
+   platform, a cross-platform forced-break tool (Stretchly) is a partial
+   distraction defense. Flag it as a downshift so the compromise is visible.
+3. **Budget is a floor — never auto-pick over it.** If the only tool that would
+   *fully* meet the need is over budget, do **not** make it the pick. Surface it
+   as an opt-in **stretch**: name the cheapest over-budget option that would work
+   and note it's above budget, to be added only if the student/coach chooses to
+   stretch.
+4. **If nothing on-platform exists at all,** leave the slot empty and flag the
+   gap (include the stretch option if there is one).
+
+Same principle as the opt-in rule above: when the right tool crosses a line the
+student drew — intrusiveness *or* cost — surface the trade-off and let them
+choose. Impose nothing.
 
 ## Worked example — student-a
 

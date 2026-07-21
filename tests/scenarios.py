@@ -50,7 +50,12 @@ SCENARIOS = [
             "social": "ok",
             "tried": {},
         },
-        "expect": {"switch_trigger_forced_break": True, "timer_visual": True},
+        "expect": {
+            "switch_trigger_forced_break": True,
+            "timer_visual": True,
+            "switch_trigger_opt_in": True,
+            "switch_trigger_fallback": "recurring phone alarms",
+        },
     },
     {
         "id": "S04",
@@ -74,7 +79,11 @@ SCENARIOS = [
             "social": "ok",
             "tried": {},
         },
-        "expect": {"blocker_pick": None, "flag_mentions": ["blocker", "platform"]},
+        "expect": {
+            "blocker_pick": "Stretchly",
+            "blocker_downshift": True,
+            "flag_mentions": ["budget", "Freedom", "stretch"],
+        },
     },
     {
         "id": "S06",

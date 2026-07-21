@@ -28,7 +28,7 @@ Single 90m block timer to start; consider 25/5 micro-intervals inside blocks if 
 
 Inputs for `/recommend-stack` — see `docs/04-recommendation-stack.md`.
 
-- Budget ceiling: free-only to start
+- Budget ceiling: free-only to start (free AND one-time purchases like a Time Timer; no recurring subscriptions)
 - Platforms: Mac + iPhone
 - Social tolerance for body-doubling: start with silent presence (the dog) + try Focusmate free, camera optional
 

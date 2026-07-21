@@ -39,6 +39,7 @@ from rubric_oracle import (  # noqa: E402
     COST_RANK,  # noqa: F401 - part of the "budget/cost helpers" import surface
     OPTIONAL_SLOTS,
     ALWAYS_SLOTS,
+    DOWNSHIFT_POOLS,
     _ACTIVATES_SLOT,
 )
 
@@ -53,6 +54,9 @@ _STATUSES = ["✅", "❌", "🔄"]
 
 def _tool_meta(slot, name):
     for t in CATALOG[slot]:
+        if t["name"] == name:
+            return t
+    for t in DOWNSHIFT_POOLS.get(slot, []):  # F4 downshift picks live outside CATALOG[slot]
         if t["name"] == name:
             return t
     return None

@@ -45,7 +45,7 @@ _SOCIAL_LABELS = {
 }
 
 _BUDGET_LABELS = {
-    "free-only": "free-only to start",
+    "free-only": "free-only — free AND one-time purchases (e.g. a Time Timer), but no recurring subscriptions",
     "low": "low — free/one-time plus the occasional cheap ($) subscription",
     "open": "open — any tier if it's the right tool",
 }

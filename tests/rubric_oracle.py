@@ -88,7 +88,7 @@ CATALOG = {
         {"name": "Cold Turkey Blocker", "cost": "ONETIME", "tier": "T2", "platform": "mac-only", "forced_break": False, "locked": True},
     ],
     "Parking lot": [
-        {"name": "Apple Reminders", "cost": "FREE", "tier": "T1", "platform": "any"},
+        {"name": "Apple Reminders", "cost": "FREE", "tier": "T1", "platform": "apple-only"},
         {"name": "notebook", "cost": "FREE", "tier": "T1", "platform": "any"},
     ],
     "Companion": [
@@ -227,6 +227,61 @@ def _flag_for_empty_slot(slot, profile):
     )
 
 
+# F4: when an activated optional slot has no in-constraint pick, a weaker but
+# on-platform, in-budget tool from this pool partially covers the need.
+DOWNSHIFT_POOLS = {
+    # No true site-blocker runs on every platform/budget. A forced-break tool is
+    # a weaker but on-platform partial defense (it interrupts a rabbit-hole; it
+    # does not block sites). Used only when the Blocker slot has no in-constraint
+    # pick.
+    "Blocker": [
+        {"name": "Stretchly", "cost": "FREE", "tier": "T1", "platform": "any", "forced_break": True},
+        {"name": "Time Out", "cost": "FREE", "tier": "T1", "platform": "apple-only", "forced_break": True},
+    ],
+}
+
+
+def _downshift_pick(slot, profile):
+    """A weaker but on-platform, in-budget substitute for an activated optional
+    slot with no in-constraint pick (F4). Returns a tool dict or None."""
+    tried = profile.get("tried", {}) or {}
+    cands = []
+    for idx, tool in enumerate(DOWNSHIFT_POOLS.get(slot, [])):
+        if not _platform_ok(tool, profile["platforms"]):
+            continue
+        if not _cost_ok(tool, profile["budget"]):
+            continue
+        if not _social_ok(tool, profile.get("social", "ok")):
+            continue
+        if not _not_rejected(tool, tried):
+            continue
+        cands.append((idx, tool))
+    return _pick(slot, cands)
+
+
+def _stretch_option(slot, profile):
+    """The cheapest slot option that WOULD work (platform-compatible, social-ok,
+    not rejected) but is over budget. Budget is a FLOOR, so this is only ever an
+    opt-in 'stretch' the student/coach may choose — never an automatic pick.
+    Returns a tool dict or None."""
+    tried = profile.get("tried", {}) or {}
+    over = []
+    for idx, tool in enumerate(CATALOG[slot]):
+        if _cost_ok(tool, profile["budget"]):
+            continue  # in budget already — not a stretch
+        if not _platform_ok(tool, profile["platforms"]):
+            continue
+        if not _social_ok(tool, profile.get("social", "ok")):
+            continue
+        if not _not_rejected(tool, tried):
+            continue
+        over.append((idx, tool))
+    if not over:
+        return None
+    over.sort(key=lambda pair: (COST_RANK[pair[1]["cost"]], TIER_RANK[pair[1]["tier"]], pair[0]))
+    return over[0][1]
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -260,9 +315,16 @@ def recommend_stack(profile):
         if slot == "Timer" and flags_in["blowing_past_timer"]:
             prefer_visual = True
 
+        optin_fallback = None
         if slot == "Switch trigger" and flags_in["blowing_past_timer"]:
             escalated = [c for c in candidates if c[1].get("forced_break")]
             if escalated:
+                # Recommend the forced-break tool immediately (right fit, still
+                # T1/free — a within-tier steer, NOT a tier escalation), but as an
+                # OPT-IN: the plain default the student would otherwise get becomes
+                # the decline-fallback.
+                default_pick = _pick(slot, candidates)
+                optin_fallback = default_pick["name"] if default_pick else None
                 candidates = escalated
             else:
                 flags.append(
@@ -274,8 +336,35 @@ def recommend_stack(profile):
         pick = _pick(slot, candidates, prefer_visual=prefer_visual)
 
         if pick is None:
-            flags.append(_flag_for_empty_slot(slot, profile))
-            out_slots.append({"slot": slot, "pick": None, "tier": None, "cost": None, "note": "no candidate available"})
+            # F4: activated optional slot with no in-constraint pick.
+            downshift = _downshift_pick(slot, profile)
+            stretch = _stretch_option(slot, profile)  # opt-in only; budget is a floor
+            stretch_name = stretch["name"] if stretch else None
+            if downshift is not None:
+                if stretch_name:
+                    flags.append(
+                        f"budget is a floor — {stretch_name} would fully fill {slot} but is over budget; "
+                        f"add it only if you choose to stretch."
+                    )
+                out_slots.append({
+                    "slot": slot, "pick": downshift["name"], "tier": downshift["tier"],
+                    "cost": downshift["cost"],
+                    "note": (f"downshift: no in-budget, on-platform {slot.lower()} exists; "
+                             f"{downshift['name']} is a partial on-platform substitute"),
+                    "opt_in": False, "fallback": None, "downshift": True, "stretch": stretch_name,
+                })
+                continue
+            if stretch_name:
+                flags.append(
+                    f"budget is a floor — {stretch_name} would fill {slot} but is over budget; "
+                    f"add it only if you choose to stretch. No in-budget, on-platform "
+                    f"{slot.lower()} exists."
+                )
+            else:
+                flags.append(_flag_for_empty_slot(slot, profile))
+            out_slots.append({"slot": slot, "pick": None, "tier": None, "cost": None,
+                              "note": "no candidate available", "opt_in": False,
+                              "fallback": None, "downshift": False, "stretch": stretch_name})
             continue
 
         note_bits = []
@@ -283,8 +372,11 @@ def recommend_stack(profile):
             note_bits.append("visual pick for time-blindness")
         if slot == "Timer" and flags_in["blowing_past_timer"]:
             note_bits.append("visual preferred for blowing-past-timer")
-        if slot == "Switch trigger" and flags_in["blowing_past_timer"]:
-            note_bits.append("escalated to a forced-break trigger for blowing-past-timer")
+        if slot == "Switch trigger" and flags_in["blowing_past_timer"] and optin_fallback:
+            note_bits.append(
+                f"forced-break trigger for blowing-past-timer — opt-in day one; "
+                f"decline → {optin_fallback}"
+            )
         if not note_bits:
             note_bits.append(f"lowest-tier in-budget default for {slot}")
         out_slots.append({
@@ -293,6 +385,10 @@ def recommend_stack(profile):
             "tier": pick["tier"],
             "cost": pick["cost"],
             "note": "; ".join(note_bits),
+            "opt_in": optin_fallback is not None,
+            "fallback": optin_fallback,
+            "downshift": False,
+            "stretch": None,
         })
 
     return {"slots": out_slots, "flags": flags, "held": held}

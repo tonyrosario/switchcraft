@@ -22,6 +22,7 @@ from rubric_oracle import (  # noqa: E402
     ALWAYS_SLOTS,
     OPTIONAL_SLOTS,
     CATALOG,
+    DOWNSHIFT_POOLS,
 )
 from scenarios import SCENARIOS  # noqa: E402
 
@@ -39,6 +40,9 @@ def _slot_dict(stack, slot_name):
 
 def _tool_meta(slot, name):
     for t in CATALOG[slot]:
+        if t["name"] == name:
+            return t
+    for t in DOWNSHIFT_POOLS.get(slot, []):  # F4 downshift picks live outside CATALOG[slot]
         if t["name"] == name:
             return t
     return None
@@ -158,6 +162,18 @@ def check_expectations(scenario, stack):
             raise Failure("switch trigger forced_break mismatch")
         notes.append("Switch trigger forced_break as expected")
 
+    if "switch_trigger_opt_in" in expect:
+        st = slot("Switch trigger")
+        if st.get("opt_in", False) != expect["switch_trigger_opt_in"]:
+            raise Failure(f"switch trigger opt_in expected {expect['switch_trigger_opt_in']}, got {st.get('opt_in')}")
+        notes.append("Switch trigger opt-in as expected")
+
+    if "switch_trigger_fallback" in expect:
+        st = slot("Switch trigger")
+        if st.get("fallback") != expect["switch_trigger_fallback"]:
+            raise Failure(f"switch trigger fallback expected '{expect['switch_trigger_fallback']}', got '{st.get('fallback')}'")
+        notes.append("Switch trigger decline-fallback as expected")
+
     if "timer_visual" in expect:
         meta = _tool_meta("Timer", slot("Timer")["pick"])
         if meta.get("visual", False) != expect["timer_visual"]:
@@ -169,6 +185,12 @@ def check_expectations(scenario, stack):
         if got != expect["blocker_pick"]:
             raise Failure(f"blocker pick expected {expect['blocker_pick']}, got {got}")
         notes.append("Blocker pick as expected")
+
+    if "blocker_downshift" in expect:
+        b = slot("Blocker")
+        if (b.get("downshift", False) if b else None) != expect["blocker_downshift"]:
+            raise Failure(f"blocker downshift expected {expect['blocker_downshift']}, got {b.get('downshift') if b else None}")
+        notes.append("Blocker downshift as expected")
 
     if "flag_mentions" in expect:
         joined = " ".join(stack["flags"]).lower()
