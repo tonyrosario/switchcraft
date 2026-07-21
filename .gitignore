@@ -9,3 +9,11 @@ students/*/logs/*
 students/*/reports/*
 !students/*/logs/.gitkeep
 !students/*/reports/.gitkeep
+
+# Generated test fixtures and scratch students used for Layer 2 dry runs.
+tests/fixtures/
+students/test-*
+
+# Python bytecode cache from running the stdlib test harness.
+__pycache__/
+*.pyc

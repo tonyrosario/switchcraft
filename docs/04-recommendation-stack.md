@@ -30,7 +30,10 @@ Escalate the Switch trigger slot — visible Time Timer → forced-break app →
 Add Blocker (SelfControl free → Freedom) + optionally Ambient masking.
 
 **Time-blindness**
-Prioritize a VISUAL timer/timeline (Time Timer, Tiimo, Structured).
+Constrain the Timer to a VISUAL timer/timeline (Time Timer, Tiimo, Structured).
+If none is affordable within budget (e.g. `free-only` with Time Timer ruled out),
+do **not** leave the Timer empty — fall back to a plain timer and raise a flag
+naming the unmet visual need (consider Structured ($) or Tiimo ($$)).
 
 **Overwhelm / task breakdown**
 Add Planner (Goblin Tools to break tasks down + a calendar → Structured/Sunsama).
