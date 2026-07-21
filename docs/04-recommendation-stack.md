@@ -13,7 +13,7 @@ The catalog is a menu. This turns it into a personalized loadout: fixed slots, e
 | Accountability | Optional | task-initiation OR isolation | pet/dog, person to call, or Focusmate (free) | Flow Club → Caveday / live coach |
 | Blocker | Optional | distraction / rabbit-holing | SelfControl or macOS Screen Time | Freedom → Opal |
 | Planner | Optional | overwhelm / too many tasks | Goblin Tools + a calendar | Structured / TickTick → Sunsama / Motion |
-| Ambient | Optional | sensory dysregulation OR long-block fatigue | Noisli / lo-fi / window light | Brain.fm → Endel |
+| Ambient | Optional | sensory dysregulation OR long-block fatigue OR **sensory overload** | *dysregulation:* Noisli / lo-fi / window light · *overload:* quiet space / earplugs | Brain.fm → Endel (dysregulation only) |
 
 ## Decision tree — dominant failure mode → slots to add
 
@@ -45,8 +45,16 @@ naming the unmet visual need (consider Structured ($) or Tiimo ($$)).
 **Overwhelm / task breakdown**
 Add Planner (Goblin Tools to break tasks down + a calendar → Structured/Sunsama).
 
-**Sensory dysregulation**
-Add Ambient (Noisli → Brain.fm → Endel) + fidget/standing/window light.
+**Sensory dysregulation (under-stimulation — wants *more* / masking input)**
+Add Ambient in the **masking** direction (Noisli → Brain.fm → Endel) + fidget/standing/window light.
+
+**Sensory overload (hypersensitivity — often autistic — wants *less* input)**
+This is the mirror image of dysregulation: adding sound makes it worse. Add
+Ambient in the **reducing** direction — quiet / low-sensory space (free), earplugs
+(e.g. Loop, one-time), noise-cancelling headphones (one-time). Never recommend a
+masking/entraining pick (Noisli, Brain.fm, Endel) for an overload profile. If a
+student has *both* dysregulation and overload flagged, **reduce wins** — don't
+blast audio at someone already overloaded.
 
 ## Constraint filters
 
@@ -57,7 +65,7 @@ After picking by failure mode, prune with the student's Constraints (from `profi
   - **low** = free/one-time plus the occasional cheap ($) subscription.
   - **open** = any tier if it's the right tool (still prefer the lowest tier that works).
 
-  Under **free-only**, each slot's pick is its free-or-one-time option — Time Timer (or a phone timer), recurring phone alarms, Apple Reminders (Apple devices) or a notebook, switchcraft, pet/person/Focusmate free tier, macOS Screen Time or SelfControl, Goblin Tools + a free calendar, Noisli free tier / lo-fi / window light. Do **not** drop the Time Timer just because it costs a one-time fee — it is in-budget under free-only.
+  Under **free-only**, each slot's pick is its free-or-one-time option — Time Timer (or a phone timer), recurring phone alarms, Apple Reminders (Apple devices) or a notebook, switchcraft, pet/person/Focusmate free tier, macOS Screen Time or SelfControl, Goblin Tools + a free calendar, Noisli free tier / lo-fi / window light (dysregulation) or a quiet space / earplugs (overload). Do **not** drop the Time Timer just because it costs a one-time fee — it is in-budget under free-only.
 - **Platform:** all picks in this catalog work on Mac + iPhone. Flag Apple-only ones (Be Focused, Session, Time Out) and Mac-only ones (SelfControl, Cold Turkey desktop) if the student's platform mix doesn't cover both.
 - **Social tolerance:** if low, prefer silent Discord rooms / a pet / a known person over camera-on Focusmate or hosted Flow Club.
 
@@ -100,6 +108,30 @@ breach a constraint; never silently drop a real need.
 Same principle as the opt-in rule above: when the right tool crosses a line the
 student drew — intrusiveness *or* cost — surface the trade-off and let them
 choose. Impose nothing.
+
+## The second axis — Accommodations (companion behavior, not tools)
+
+Failure modes above resolve to a **tool** in a slot. But much of neurodivergent
+support isn't a tool at all — it's *how the companion behaves*. Those live on a
+separate **accommodations** axis in `profile.md`. They do **not** fill a slot or
+change the stack; the companion (`AGENTS.md` and the commands) reads them to adjust
+its own behavior. Recognized values:
+
+| Accommodation | Default | When set | What the companion does |
+|---|---|---|---|
+| `transitions` | `standard` | `needs-warning` (change-aversion, predictability need) | Pre-announces boundaries ("~5 min left"), never springs an unsignposted prompt, and **suppresses the "want to mix topics?" offer** — guaranteed rigidity is the accommodation. |
+| `communication` | `standard` | `low-text` / `voice` (dyslexia, low energy) | Asks fewer, shorter questions; accepts terse/numeric/emoji answers; **writes the log itself** from minimal input instead of demanding written entries; recommends voice-capture tools. |
+| `demand-sensitive` | `no` | `yes` (demand avoidance / PDA) | Softens imperatives — offers and invites rather than instructs; frames the ritual as the student's, never a command. |
+| `reassurance` | `standard` | `restraint` (anxiety, reassurance-seeking) | Names reassurance **once** and does not re-litigate it; if the same anxiety/pull recurs, stops reassuring and routes to the human coach. Restraint, not treatment — see the guardrails in `AGENTS.md`. |
+
+These are additive to any failure-mode stack: a student can be "context-switching,
+free-only" *and* `communication: low-text, transitions: needs-warning`. The stack is
+the same; the delivery changes.
+
+> Behavior for each accommodation is implemented in `AGENTS.md` (features F4/F6/F7).
+> This section defines the vocabulary and defaults; the oracle
+> (`tests/rubric_oracle.py`) validates a profile's values and echoes the resolved
+> set so the live companion can be diffed against it.
 
 ## Worked example — student-a
 

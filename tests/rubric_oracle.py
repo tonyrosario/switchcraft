@@ -40,7 +40,8 @@ CANONICAL_FAILURE_MODES = [
     "isolation",
     "distraction",
     "overwhelm",
-    "sensory",
+    "sensory",          # under-stimulation / dysregulation — wants MASKING or regulating input
+    "sensory-overload",  # hypersensitivity (often autistic) — wants LESS input, not more
     "long-block-fatigue",
     "time-blindness",
     "blowing-past-timer",
@@ -49,6 +50,8 @@ CANONICAL_FAILURE_MODES = [
 # Failure mode -> optional slot it activates (subset of CANONICAL_FAILURE_MODES).
 # time-blindness and blowing-past-timer activate no *new* slot; they instead
 # constrain/escalate existing Always slots (handled specially below).
+# sensory and sensory-overload both activate Ambient but pull in opposite
+# directions — see the direction filter in recommend_stack.
 _ACTIVATES_SLOT = {
     "context-switching": "Accountability",
     "task-initiation": "Accountability",
@@ -56,6 +59,7 @@ _ACTIVATES_SLOT = {
     "distraction": "Blocker",
     "overwhelm": "Planner",
     "sensory": "Ambient",
+    "sensory-overload": "Ambient",
     "long-block-fatigue": "Ambient",
 }
 
@@ -117,15 +121,68 @@ CATALOG = {
         {"name": "Motion", "cost": "SSS", "tier": "T3", "platform": "any"},
     ],
     "Ambient": [
-        {"name": "Noisli", "cost": "FREE", "tier": "T1", "platform": "any"},
-        {"name": "lo-fi", "cost": "FREE", "tier": "T1", "platform": "any"},
-        {"name": "window light", "cost": "FREE", "tier": "T1", "platform": "any"},
-        {"name": "Brain.fm", "cost": "SS", "tier": "T2", "platform": "any"},
-        {"name": "Endel", "cost": "SSS", "tier": "T3", "platform": "any"},
+        # direction: "mask" adds/entrains sound, "regulate" is neutral, "reduce"
+        # cuts input. sensory (understim) uses mask/regulate; sensory-overload
+        # (hypersensitivity) filters to "reduce". Reduce picks are appended LAST
+        # so the default (mask) selection order for `sensory` is unchanged.
+        {"name": "Noisli", "cost": "FREE", "tier": "T1", "platform": "any", "direction": "mask"},
+        {"name": "lo-fi", "cost": "FREE", "tier": "T1", "platform": "any", "direction": "mask"},
+        {"name": "window light", "cost": "FREE", "tier": "T1", "platform": "any", "direction": "regulate"},
+        {"name": "Brain.fm", "cost": "SS", "tier": "T2", "platform": "any", "direction": "mask"},
+        {"name": "Endel", "cost": "SSS", "tier": "T3", "platform": "any", "direction": "mask"},
+        {"name": "quiet / low-sensory space", "cost": "FREE", "tier": "T1", "platform": "any", "direction": "reduce"},
+        {"name": "earplugs (e.g. Loop)", "cost": "ONETIME", "tier": "T1", "platform": "any", "direction": "reduce"},
+        {"name": "noise-cancelling headphones", "cost": "ONETIME", "tier": "T2", "platform": "any", "direction": "reduce"},
     ],
 }
 
 _ESCALATED_TRIGGER_NAMES = {"Time Out", "Stretchly"}
+
+# ---------------------------------------------------------------------------
+# Accommodations — the SECOND profile axis.
+#
+# Failure modes (above) describe what breaks and resolve to a TOOL pick.
+# Accommodations describe how the COMPANION should behave and resolve to no
+# tool at all — they are read by AGENTS.md / the commands (F4/F6/F7), not by
+# the stack builder. The oracle's only job here is to canonicalize the
+# vocabulary, validate a profile's values, and echo the resolved set so there
+# is a single source of truth the live companion can be diffed against.
+# ---------------------------------------------------------------------------
+
+ACCOMMODATIONS = {
+    "transitions": {"standard", "needs-warning"},   # F6: pre-announce boundaries, suppress "mix topics?" offer
+    "communication": {"standard", "low-text", "voice"},  # F4: shorter prompts, terse/numeric answers, companion writes the log
+    "demand-sensitive": {"no", "yes"},              # F6/F4: soften imperatives — offer, don't command (PDA)
+    "reassurance": {"standard", "restraint"},       # F7: name reassurance once, don't feed the loop, route to coach
+}
+
+ACCOMMODATION_DEFAULTS = {
+    "transitions": "standard",
+    "communication": "standard",
+    "demand-sensitive": "no",
+    "reassurance": "standard",
+}
+
+
+def normalize_accommodations(profile):
+    """Merge a profile's accommodations over the defaults. Returns
+    (resolved_dict, issues_list). Unknown keys or values are dropped and
+    reported as human-readable issue strings (surfaced as stack flags)."""
+    resolved = dict(ACCOMMODATION_DEFAULTS)
+    issues = []
+    given = profile.get("accommodations", {}) or {}
+    for key, val in given.items():
+        if key not in ACCOMMODATIONS:
+            issues.append(f"unknown accommodation '{key}' ignored (known: {sorted(ACCOMMODATIONS)})")
+            continue
+        if val not in ACCOMMODATIONS[key]:
+            issues.append(
+                f"accommodation '{key}={val}' not recognized; using default "
+                f"'{ACCOMMODATION_DEFAULTS[key]}' (allowed: {sorted(ACCOMMODATIONS[key])})"
+            )
+            continue
+        resolved[key] = val
+    return resolved, issues
 
 
 # ---------------------------------------------------------------------------
@@ -172,6 +229,7 @@ def _flags(failure_modes):
     return {
         "time_blindness": "time-blindness" in failure_modes,
         "blowing_past_timer": "blowing-past-timer" in failure_modes,
+        "sensory_overload": "sensory-overload" in failure_modes,
     }
 
 
@@ -298,6 +356,10 @@ def recommend_stack(profile):
     out_slots = []
     flags = []
 
+    # Second axis: resolve the companion-behavior accommodations (no tool picks).
+    accommodations, acc_issues = normalize_accommodations(profile)
+    flags.extend(acc_issues)
+
     for slot in slots_in_play:
         candidates = _base_candidates(slot, profile)
         prefer_visual = False
@@ -329,6 +391,21 @@ def recommend_stack(profile):
             else:
                 flags.append(
                     "blowing-past-timer wants a forced-break switch trigger (Time Out / Stretchly) "
+                    f"but none is in-budget/platform-compatible for platforms={sorted(profile.get('platforms', []))} "
+                    f"at budget='{profile['budget']}'."
+                )
+
+        if slot == "Ambient" and flags_in["sensory_overload"]:
+            # Hypersensitivity wants LESS input. Filter to reducing tools, the
+            # same way time-blindness filters the Timer to visual-only. If a
+            # masking `sensory` mode is also present, reduce still wins (never
+            # blast audio at someone overloaded).
+            reduce_only = [c for c in candidates if c[1].get("direction") == "reduce"]
+            if reduce_only:
+                candidates = reduce_only
+            else:
+                flags.append(
+                    "sensory-overload wants a reducing Ambient pick (quiet space / earplugs) "
                     f"but none is in-budget/platform-compatible for platforms={sorted(profile.get('platforms', []))} "
                     f"at budget='{profile['budget']}'."
                 )
@@ -377,6 +454,8 @@ def recommend_stack(profile):
                 f"forced-break trigger for blowing-past-timer — opt-in day one; "
                 f"decline → {optin_fallback}"
             )
+        if slot == "Ambient" and flags_in["sensory_overload"]:
+            note_bits.append("reducing pick for sensory-overload (less input, not more)")
         if not note_bits:
             note_bits.append(f"lowest-tier in-budget default for {slot}")
         out_slots.append({
@@ -391,7 +470,8 @@ def recommend_stack(profile):
             "stretch": None,
         })
 
-    return {"slots": out_slots, "flags": flags, "held": held}
+    return {"slots": out_slots, "flags": flags, "held": held,
+            "accommodations": accommodations}
 
 
 def try_next(profile, toolkit_tracked=None):
@@ -444,4 +524,9 @@ def pretty_print_stack(stack):
     if stack["held"]:
         lines.append("")
         lines.append("Held (not activated): " + ", ".join(stack["held"]))
+    acc = stack.get("accommodations")
+    if acc and any(v != ACCOMMODATION_DEFAULTS[k] for k, v in acc.items()):
+        active = [f"{k}={v}" for k, v in acc.items() if v != ACCOMMODATION_DEFAULTS[k]]
+        lines.append("")
+        lines.append("Accommodations (companion behavior): " + ", ".join(active))
     return "\n".join(lines)

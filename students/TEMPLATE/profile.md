@@ -4,12 +4,14 @@
 
 - Name: <name>
 - Pronouns: <pronouns>
+- Neurotype(s): <e.g. ADHD, autistic, dyslexic, anxiety — informs both failure modes and accommodations below>
 - Working toward: <e.g. job search, degree, project>
 - Working hours: <e.g. 9:00–18:00 M–F>
 
 ## Known failure modes
 
-Keep or cut, based on what the coach observes:
+What breaks → drives which **tools** the stack recommends. Keep or cut, based on
+what the coach observes:
 
 - Task initiation
 - Blowing past the timer / hyperfocus
@@ -18,7 +20,19 @@ Keep or cut, based on what the coach observes:
 - Distraction / rabbit-holing
 - Time-blindness
 - Overwhelm / task breakdown
-- Sensory dysregulation
+- Sensory dysregulation (under-stimulation — wants masking/regulating input)
+- Sensory overload (hypersensitivity — wants *less* input, quiet/earplugs)
+
+## Accommodations
+
+How the **companion should behave** → does not change the tool stack, only the
+delivery. Set only the ones that apply; each defaults to `standard`. See
+`docs/04-recommendation-stack.md` → "The second axis".
+
+- transitions: <standard | needs-warning (pre-announce boundaries, no surprise prompts, guaranteed rigidity)>
+- communication: <standard | low-text | voice (shorter prompts, terse answers, companion writes the log)>
+- demand-sensitive: <no | yes (soften imperatives — offer, don't command)>
+- reassurance: <standard | restraint (name reassurance once, then route to coach)>
 
 ## What helps
 

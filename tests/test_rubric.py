@@ -243,6 +243,28 @@ def check_expectations(scenario, stack):
             raise Failure(f"accountability cost expected {expect['accountability_cost']}, got {s['cost']}")
         notes.append("Accountability stays lowest-tier even at open budget")
 
+    if "ambient_pick" in expect:
+        s = slot("Ambient")
+        got = s["pick"] if s else None
+        if got != expect["ambient_pick"]:
+            raise Failure(f"ambient pick expected {expect['ambient_pick']}, got {got}")
+        notes.append("Ambient pick as expected")
+
+    if "ambient_direction" in expect:
+        s = slot("Ambient")
+        meta = _tool_meta("Ambient", s["pick"]) if s and s["pick"] else None
+        got = meta.get("direction") if meta else None
+        if got != expect["ambient_direction"]:
+            raise Failure(f"ambient direction expected {expect['ambient_direction']}, got {got}")
+        notes.append(f"Ambient direction == {expect['ambient_direction']}")
+
+    if "accommodations" in expect:
+        got = stack.get("accommodations", {})
+        for key, val in expect["accommodations"].items():
+            if got.get(key) != val:
+                raise Failure(f"accommodation {key} expected '{val}', got '{got.get(key)}'")
+        notes.append("accommodations resolved as expected")
+
     if "ambient_cost_not" in expect:
         s = slot("Ambient")
         if s["cost"] == expect["ambient_cost_not"]:

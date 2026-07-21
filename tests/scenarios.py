@@ -193,4 +193,59 @@ SCENARIOS = [
         },
         "expect": {"ambient_present": True, "ambient_cost_not": "SS", "ambient_pick_in": {"Noisli", "lo-fi", "window light"}},
     },
+    {
+        "id": "S15",
+        "name": "sensory-overload (autistic hypersensitivity), free-only — reducing pick, not masking",
+        "profile": {
+            "failure_modes": ["sensory-overload"],
+            "budget": "free-only",
+            "platforms": {"mac", "ios"},
+            "social": "ok",
+            "tried": {},
+        },
+        "expect": {
+            "ambient_present": True,
+            "ambient_cost": "FREE",
+            "ambient_pick": "quiet / low-sensory space",
+            "ambient_direction": "reduce",
+        },
+    },
+    {
+        "id": "S16",
+        "name": "sensory-overload + sensory together — reduce wins (never blast audio at overload)",
+        "profile": {
+            "failure_modes": ["sensory", "sensory-overload"],
+            "budget": "open",
+            "platforms": {"mac", "ios"},
+            "social": "ok",
+            "tried": {},
+        },
+        "expect": {"ambient_present": True, "ambient_direction": "reduce"},
+    },
+    {
+        "id": "S17",
+        "name": "accommodations axis — recognized flags resolve, unknown one is flagged",
+        "profile": {
+            "failure_modes": ["context-switching"],
+            "budget": "free-only",
+            "platforms": {"mac", "ios"},
+            "social": "ok",
+            "tried": {},
+            "accommodations": {
+                "transitions": "needs-warning",
+                "communication": "low-text",
+                "reassurance": "restraint",
+                "bogus-key": "whatever",
+            },
+        },
+        "expect": {
+            "accommodations": {
+                "transitions": "needs-warning",
+                "communication": "low-text",
+                "reassurance": "restraint",
+                "demand-sensitive": "no",
+            },
+            "flag_mentions": ["bogus-key"],
+        },
+    },
 ]
