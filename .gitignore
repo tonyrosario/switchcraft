@@ -4,11 +4,13 @@
 *.swo
 
 # Transient per-student run output — keep the folder structure, not the contents.
-# (Real student profiles/logs are personal; don't commit generated logs or reports.)
+# (Real student profiles/logs are personal; don't commit generated logs, reports, or feedback.)
 students/*/logs/*
 students/*/reports/*
+students/*/feedback/*
 !students/*/logs/.gitkeep
 !students/*/reports/.gitkeep
+!students/*/feedback/.gitkeep
 
 # Generated test fixtures and scratch students used for Layer 2 dry runs.
 tests/fixtures/

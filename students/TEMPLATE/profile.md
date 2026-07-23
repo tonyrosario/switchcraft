@@ -34,6 +34,14 @@ delivery. Set only the ones that apply; each defaults to `standard`. See
 - demand-sensitive: <no | yes (soften imperatives — offer, don't command)>
 - reassurance: <standard | restraint (name reassurance once, then route to coach)>
 
+## Feedback (pilot opt-in — separate from Accommodations)
+
+Not a support need — an explicit, coach-enabled opt-in for the switchcraft
+product-feedback pilot. Does not change ritual behavior or which tools the
+stack recommends. See `AGENTS.md` → "Feedback capture."
+
+- feedback-capture: <off | on (writes a structured daily summary to `students/<name>/feedback/` for the switchcraft team; the student is told once, plainly, the first time it's active)>
+
 ## What helps
 
 - <fill in>
