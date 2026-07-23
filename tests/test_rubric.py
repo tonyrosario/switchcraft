@@ -101,7 +101,7 @@ def check_invariants(scenario, stack):
             raise Failure(f"{s['slot']} picked '{s['pick']}' which is marked ❌")
     notes.append("no ❌ tool picked")
 
-    # 6. Platform legality: no mac-only pick without 'mac', no apple-only without mac/ios.
+    # 6. Platform legality: a pick's platform tag must be satisfied by the profile.
     platforms = set(profile["platforms"])
     for s in stack["slots"]:
         if s["pick"] is None:
@@ -114,6 +114,12 @@ def check_invariants(scenario, stack):
             raise Failure(f"{s['slot']} picked mac-only '{s['pick']}' without 'mac' in platforms")
         if p == "apple-only" and not (platforms & {"mac", "ios"}):
             raise Failure(f"{s['slot']} picked apple-only '{s['pick']}' without mac/ios in platforms")
+        if p == "windows-only" and "windows" not in platforms:
+            raise Failure(f"{s['slot']} picked windows-only '{s['pick']}' without 'windows' in platforms")
+        if p == "android-only" and "android" not in platforms:
+            raise Failure(f"{s['slot']} picked android-only '{s['pick']}' without 'android' in platforms")
+        if p == "desktop" and not (platforms & {"mac", "windows"}):
+            raise Failure(f"{s['slot']} picked desktop-only '{s['pick']}' without mac/windows in platforms")
     notes.append("platform legality respected")
 
     # 7. Every flag (empty-slot case) has a non-empty human-readable string.
@@ -185,6 +191,12 @@ def check_expectations(scenario, stack):
         if got != expect["blocker_pick"]:
             raise Failure(f"blocker pick expected {expect['blocker_pick']}, got {got}")
         notes.append("Blocker pick as expected")
+
+    if "parking_lot_pick" in expect:
+        got = slot("Parking lot")["pick"]
+        if got != expect["parking_lot_pick"]:
+            raise Failure(f"parking lot pick expected {expect['parking_lot_pick']}, got {got}")
+        notes.append("Parking lot pick as expected")
 
     if "blocker_downshift" in expect:
         b = slot("Blocker")

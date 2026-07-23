@@ -1,4 +1,4 @@
-"""The combination matrix — 14 scenarios exercising docs/04-recommendation-stack.md.
+"""The combination matrix — scenarios exercising docs/04-recommendation-stack.md.
 
 Pure data. No imports beyond the standard library are needed to read this
 file; rubric_oracle.py consumes the `profile` dicts and test_rubric.py checks
@@ -71,7 +71,7 @@ SCENARIOS = [
     },
     {
         "id": "S05",
-        "name": "distraction, low budget, windows-only platform",
+        "name": "distraction, low budget, windows-only platform — native Blocker parity (F3)",
         "profile": {
             "failure_modes": ["distraction"],
             "budget": "low",
@@ -80,9 +80,9 @@ SCENARIOS = [
             "tried": {},
         },
         "expect": {
-            "blocker_pick": "Stretchly",
-            "blocker_downshift": True,
-            "flag_mentions": ["budget", "Freedom", "stretch"],
+            "blocker_pick": "Windows Family Safety (App Limits)",
+            "blocker_downshift": False,
+            "parking_lot_pick": "Google Tasks",
         },
     },
     {
@@ -246,6 +246,39 @@ SCENARIOS = [
                 "demand-sensitive": "no",
             },
             "flag_mentions": ["bogus-key"],
+        },
+    },
+    {
+        "id": "S18",
+        "name": "distraction, free-only, android-only platform — native Blocker parity (F3)",
+        "profile": {
+            "failure_modes": ["distraction"],
+            "budget": "free-only",
+            "platforms": {"android"},
+            "social": "ok",
+            "tried": {},
+        },
+        "expect": {
+            "blocker_pick": "Android Digital Wellbeing (App Timers)",
+            "blocker_downshift": False,
+            "parking_lot_pick": "Google Tasks",
+        },
+    },
+    {
+        "id": "S19",
+        "name": "distraction, free-only, linux-only platform — no native Blocker exists, honest downshift (F3)",
+        "profile": {
+            "failure_modes": ["distraction"],
+            "budget": "free-only",
+            "platforms": {"linux"},
+            "social": "ok",
+            "tried": {},
+        },
+        "expect": {
+            "blocker_pick": "Stretchly",
+            "blocker_downshift": True,
+            "flag_mentions": ["budget", "Freedom", "stretch"],
+            "parking_lot_pick": "Google Tasks",
         },
     },
 ]

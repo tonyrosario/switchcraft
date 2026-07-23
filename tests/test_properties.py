@@ -48,7 +48,7 @@ from rubric_oracle import (  # noqa: E402
 # ---------------------------------------------------------------------------
 
 _ALL_TOOL_NAMES = sorted({t["name"] for slot in CATALOG for t in CATALOG[slot]})
-_PLATFORM_UNIVERSE = ["mac", "ios", "windows", "android"]
+_PLATFORM_UNIVERSE = ["mac", "ios", "windows", "android", "linux"]
 _STATUSES = ["✅", "❌", "🔄"]
 
 
@@ -196,7 +196,7 @@ def prop_no_rejected_pick(profile):
 @_SETTINGS
 @given(profiles())
 def prop_platform_legality(profile):
-    """6. No 'mac-only' pick without 'mac'; no 'apple-only' pick without mac/ios."""
+    """6. No pick's platform tag is violated by the profile's platform set."""
     stack = recommend_stack(profile)
     platforms = profile["platforms"]
     for s in stack["slots"]:
@@ -213,6 +213,18 @@ def prop_platform_legality(profile):
         elif p == "apple-only":
             assert platforms & {"mac", "ios"}, (
                 f"{s['slot']} picked apple-only '{s['pick']}' without mac/ios in {sorted(platforms)}"
+            )
+        elif p == "windows-only":
+            assert "windows" in platforms, (
+                f"{s['slot']} picked windows-only '{s['pick']}' without 'windows' in {sorted(platforms)}"
+            )
+        elif p == "android-only":
+            assert "android" in platforms, (
+                f"{s['slot']} picked android-only '{s['pick']}' without 'android' in {sorted(platforms)}"
+            )
+        elif p == "desktop":
+            assert platforms & {"mac", "windows"}, (
+                f"{s['slot']} picked desktop-only '{s['pick']}' without mac/windows in {sorted(platforms)}"
             )
 
 

@@ -8,10 +8,10 @@ The catalog is a menu. This turns it into a personalized loadout: fixed slots, e
 |---|---|---|---|---|
 | Timer (externalize time) | Always | — | Time Timer or phone timer | Focus To-Do → Tiimo |
 | Switch trigger (force the boundary) | Always | — | recurring phone alarms / calendar alerts | Time Out / Stretchly → Cold Turkey (locked mode) |
-| Parking lot (offload intrusions) | Always | — | Apple Reminders or notebook | (rarely escalates) |
+| Parking lot (offload intrusions) | Always | — | Apple Reminders (Apple) · Google Tasks (any other platform) | (rarely escalates) |
 | Companion (transition ritual + log) | Always | — | switchcraft (this kit) | — |
 | Accountability | Optional | task-initiation OR isolation | pet/dog, person to call, or Focusmate (free) | Flow Club → Caveday / live coach |
-| Blocker | Optional | distraction / rabbit-holing | SelfControl or macOS Screen Time | Freedom → Opal |
+| Blocker | Optional | distraction / rabbit-holing | SelfControl or macOS Screen Time (Apple) · Windows Family Safety (Windows) · Android Digital Wellbeing (Android) | Freedom → Opal |
 | Planner | Optional | overwhelm / too many tasks | Goblin Tools + a calendar | Structured / TickTick → Sunsama / Motion |
 | Ambient | Optional | sensory dysregulation OR long-block fatigue OR **sensory overload** | *dysregulation:* Noisli / lo-fi / window light · *overload:* quiet space / earplugs | Brain.fm → Endel (dysregulation only) |
 
@@ -65,8 +65,14 @@ After picking by failure mode, prune with the student's Constraints (from `profi
   - **low** = free/one-time plus the occasional cheap ($) subscription.
   - **open** = any tier if it's the right tool (still prefer the lowest tier that works).
 
-  Under **free-only**, each slot's pick is its free-or-one-time option — Time Timer (or a phone timer), recurring phone alarms, Apple Reminders (Apple devices) or a notebook, switchcraft, pet/person/Focusmate free tier, macOS Screen Time or SelfControl, Goblin Tools + a free calendar, Noisli free tier / lo-fi / window light (dysregulation) or a quiet space / earplugs (overload). Do **not** drop the Time Timer just because it costs a one-time fee — it is in-budget under free-only.
-- **Platform:** all picks in this catalog work on Mac + iPhone. Flag Apple-only ones (Be Focused, Session, Time Out) and Mac-only ones (SelfControl, Cold Turkey desktop) if the student's platform mix doesn't cover both.
+  Under **free-only**, each slot's pick is its free-or-one-time option, and it **branches by platform** rather than defaulting to Apple's:
+  - **Timer / Switch trigger / Companion / Planner / Ambient** are platform-general already — Time Timer (or a phone timer), recurring phone alarms, switchcraft, Goblin Tools + a free calendar, Noisli free tier / lo-fi / window light (dysregulation) or a quiet space / earplugs (overload) — no branching needed.
+  - **Parking lot:** Apple Reminders on Mac/iPhone; **Google Tasks** on Windows/Android/Linux (a real digital capture pick, not just a fallback to a notebook).
+  - **Blocker** (once distraction/rabbit-holing is active): SelfControl or macOS Screen Time on Mac/iPhone; **Windows Family Safety** (App Limits) on Windows; **Android Digital Wellbeing** (App Timers) on Android. **Linux has no free built-in equivalent** — this is a genuine, flagged gap (see "When a needed slot can't be filled" below), not something to paper over with a fabricated pick.
+  - **Accountability:** pet/person/Focusmate free tier — already platform-general.
+
+  Do **not** drop the Time Timer just because it costs a one-time fee — it is in-budget under free-only.
+- **Platform:** most picks in this catalog work on Mac + iPhone; a growing set now has a genuine Windows and Android equivalent (see above). Flag Apple-only ones (Be Focused, Session, Time Out) and Mac-only ones (SelfControl) if the student's platform mix doesn't cover them. Cold Turkey Blocker is **desktop** (Windows or Mac, not iOS/Android/Linux) — flag it only for a mobile-only or Linux-only student.
 - **Social tolerance:** if low, prefer silent Discord rooms / a pet / a known person over camera-on Focusmate or hosted Flow Club.
 
 ## Escalation rule
@@ -94,9 +100,10 @@ breach a constraint; never silently drop a real need.
    useless (e.g. SelfControl on Windows) — skip it.
 2. **Downshift to an on-platform, in-budget tool when possible.** If nothing in
    the slot's own category fits, substitute a weaker but on-platform, in-budget
-   tool that partially covers the need — e.g. when no site-blocker runs on the
-   platform, a cross-platform forced-break tool (Stretchly) is a partial
-   distraction defense. Flag it as a downshift so the compromise is visible.
+   tool that partially covers the need — e.g. **Linux** has no free built-in
+   Blocker equivalent to Screen Time / Family Safety / Digital Wellbeing, so a
+   cross-platform forced-break tool (Stretchly) is a partial distraction
+   defense there. Flag it as a downshift so the compromise is visible.
 3. **Budget is a floor — never auto-pick over it.** If the only tool that would
    *fully* meet the need is over budget, do **not** make it the pick. Surface it
    as an opt-in **stretch**: name the cheapest over-budget option that would work

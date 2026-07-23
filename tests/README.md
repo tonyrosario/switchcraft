@@ -15,13 +15,14 @@ python3 tests/test_rubric.py        # asserts, prints a PASS/FAIL table, exits n
 
 - **Layer 1 — the oracle.** `rubric_oracle.py` is a from-scratch re-encoding
   of `docs/04-recommendation-stack.md` and `catalog.md` as deterministic
-  functions (`recommend_stack`, `try_next`). `scenarios.py` is a 14-case
-  combination matrix (`S01`..`S14`) covering every failure mode, budget
-  ceiling, platform mix, social tolerance, and the ❌-exclusion rule.
-  `test_rubric.py` runs the oracle against every scenario and checks 8
-  universal invariants plus each scenario's specific expectation. This layer
-  never touches the live `/recommend-stack` or `/try-next` companion
-  commands — it only proves the *rubric logic itself* is internally
+  functions (`recommend_stack`, `try_next`). `scenarios.py` is a combination
+  matrix (see `SCENARIOS` for the current case count and IDs) covering every
+  failure mode, budget ceiling, platform mix, social tolerance, and the
+  ❌-exclusion rule. `test_rubric.py` runs the oracle against every scenario
+  and checks 8 universal invariants plus each scenario's specific
+  expectation. This layer never touches the live `/recommend-stack` or
+  `/try-next` companion commands — it only proves the *rubric logic itself* is
+  internally
   consistent and matches student-a's committed `toolkit.md` stack (the S01
   golden case).
 

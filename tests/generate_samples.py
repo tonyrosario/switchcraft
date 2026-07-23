@@ -37,7 +37,7 @@ _FM_LABELS = {
     "blowing-past-timer": "Blowing past the timer / hyperfocus",
 }
 
-_PLATFORM_LABELS = {"mac": "Mac", "ios": "iPhone", "windows": "Windows"}
+_PLATFORM_LABELS = {"mac": "Mac", "ios": "iPhone", "windows": "Windows", "android": "Android", "linux": "Linux"}
 
 _SOCIAL_LABELS = {
     "ok": "ok with camera-on (Focusmate / Flow Club) if it helps",

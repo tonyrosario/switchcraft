@@ -89,10 +89,11 @@ CATALOG = {
         {"name": "calendar alerts", "cost": "FREE", "tier": "T1", "platform": "any", "forced_break": False},
         {"name": "Time Out", "cost": "FREE", "tier": "T1", "platform": "apple-only", "forced_break": True},
         {"name": "Stretchly", "cost": "FREE", "tier": "T1", "platform": "any", "forced_break": True},
-        {"name": "Cold Turkey Blocker", "cost": "ONETIME", "tier": "T2", "platform": "mac-only", "forced_break": False, "locked": True},
+        {"name": "Cold Turkey Blocker", "cost": "ONETIME", "tier": "T2", "platform": "desktop", "forced_break": False, "locked": True},
     ],
     "Parking lot": [
         {"name": "Apple Reminders", "cost": "FREE", "tier": "T1", "platform": "apple-only"},
+        {"name": "Google Tasks", "cost": "FREE", "tier": "T1", "platform": "any"},
         {"name": "notebook", "cost": "FREE", "tier": "T1", "platform": "any"},
     ],
     "Companion": [
@@ -109,6 +110,8 @@ CATALOG = {
     "Blocker": [
         {"name": "SelfControl", "cost": "FREE", "tier": "T1", "platform": "mac-only"},
         {"name": "macOS Screen Time", "cost": "FREE", "tier": "T1", "platform": "apple-only"},
+        {"name": "Windows Family Safety (App Limits)", "cost": "FREE", "tier": "T1", "platform": "windows-only"},
+        {"name": "Android Digital Wellbeing (App Timers)", "cost": "FREE", "tier": "T1", "platform": "android-only"},
         {"name": "Freedom", "cost": "SS", "tier": "T2", "platform": "any"},
         {"name": "Opal", "cost": "SSS", "tier": "T3", "platform": "any"},
     ],
@@ -198,6 +201,12 @@ def _platform_ok(tool, platforms):
         return bool(platforms & {"mac", "ios"})
     if p == "mac-only":
         return "mac" in platforms
+    if p == "windows-only":
+        return "windows" in platforms
+    if p == "android-only":
+        return "android" in platforms
+    if p == "desktop":  # Windows or Mac (not iOS/Android/Linux) — e.g. Cold Turkey Blocker
+        return bool(platforms & {"mac", "windows"})
     return True
 
 
